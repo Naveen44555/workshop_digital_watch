@@ -1,0 +1,150 @@
+/* 🌈 Animated rainbow background */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg,
+        #ff007f, #00f0ff, #00ff7f, #ffd700, #ff4500, #8a2be2, #00ffff);
+    background-size: 600% 600%;
+    animation: bgShift 20s ease infinite;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+/* Background animation */
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 💎 3D glass box (different colors) */
+.container {
+    width: 490px;
+    height: 380px;
+    border-radius: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+
+    /* 🟦 Glassy gradient background — different from outside */
+    background: linear-gradient(135deg, rgba(20, 20, 60, 0.6), rgba(0, 0, 0, 0.4));
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.3),
+        0 0 80px rgba(255, 0, 255, 0.3),
+        inset 0 0 25px rgba(255, 255, 255, 0.05);
+
+    /* ✨ 3D floating animation */
+    animation: move3D 10s ease-in-out infinite alternate;
+    transform-style: preserve-3d;
+}
+
+/* 🔁 Keyframes for 3D left-right-up-down floating */
+@keyframes move3D {
+    0%   { transform: translate(0px, 0px) rotateX(0deg) rotateY(0deg); }
+    25%  { transform: translate(25px, -20px) rotateX(8deg) rotateY(-8deg); }
+    50%  { transform: translate(-30px, 25px) rotateX(-10deg) rotateY(10deg); }
+    75%  { transform: translate(20px, 30px) rotateX(5deg) rotateY(-12deg); }
+    100% { transform: translate(-25px, -25px) rotateX(-8deg) rotateY(8deg); }
+}
+
+
+/* 3D floating + rotation animation */
+@keyframes float3D {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) translateY(0);
+        box-shadow: 0 0 40px rgba(0, 200, 255, 0.4);
+    }
+    25% {
+        transform: rotateX(8deg) rotateY(-8deg) translateY(-10px);
+        box-shadow: 0 0 60px rgba(255, 0, 255, 0.5);
+    }
+    50% {
+        transform: rotateX(-8deg) rotateY(8deg) translateY(15px);
+        box-shadow: 0 0 70px rgba(0, 255, 150, 0.5);
+    }
+    75% {
+        transform: rotateX(10deg) rotateY(-5deg) translateY(-10px);
+        box-shadow: 0 0 60px rgba(255, 255, 100, 0.4);
+    }
+    100% {
+        transform: rotateX(0deg) rotateY(0deg) translateY(0);
+        box-shadow: 0 0 40px rgba(0, 200, 255, 0.4);
+    }
+}
+
+/* ✨ Rainbow glowing border */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 35px;
+    padding: 5px;
+    background: linear-gradient(45deg,
+        #ff007f, #00ffff, #00ff7f, #ffff00, #ff7b00, #ff00ff);
+    background-size: 400% 400%;
+    animation: borderGlow 6s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+                  linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+
+/* Border animation */
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🕒 Clock */
+#clock {
+    font-size: 60px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow:
+        0 0 25px #00ffff,
+        0 0 60px #00ffff,
+        0 0 100px #00ffff;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+    width: 100%;
+    text-align: center;
+}
+
+/* Clock glow */
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 20px #00ffff, 0 0 60px #00ffff; }
+    50% { text-shadow: 0 0 30px #ff00ff, 0 0 90px #ffff00, 0 0 120px #00ff7f; }
+    100% { text-shadow: 0 0 20px #00ffff, 0 0 60px #00ffff; }
+}
+
+/* 📅 Date text */
+#date-box {
+    margin-top: 40px;
+    font-size: 30px;
+    letter-spacing: 1px;
+    display: flex;
+    gap: 12px;
+    animation: fadeFloat 4s ease-in-out infinite alternate;
+    color: #fff;
+}
+
+/* Floating date */
+@keyframes fadeFloat {
+    from { transform: translateY(0); opacity: 0.9; }
+    to { transform: translateY(6px); opacity: 1; }
+}
+
+/* 🌈 Multi-color date */
+#day { color: #00ffff; text-shadow: 0 0 15px #00ffff; }
+#date { color: #dfd9dc; text-shadow: 0 0 15px #ff007f; }
+#month { color: #ffff00; text-shadow: 0 0 15px #ffff00; }
+#year { color: #00ff7f; text-shadow: 0 0 15px #00ff7f; }
